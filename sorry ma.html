@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Please Read My Heart ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background: linear-gradient(145deg,#fff0f3,#fce4ec,#f9e4ef);
+  color: #613c4b;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: floatUp linear forwards;
+  opacity: .65;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  max-width: 620px;
+  text-align: center;
+  background: rgba(255,255,255,.83);
+  padding: 38px 25px;
+  border-radius: 28px;
+  box-shadow: 0 15px 55px rgba(160,80,110,.14);
+  border: 1px solid rgba(255,255,255,.9);
+  animation: appear .7s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(18px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+h1 {
+  font-size: clamp(27px,6vw,39px);
+  color: #bd5277;
+  margin: 15px 0 22px;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 24px;
+  color: #c15c7d;
+  margin-bottom: 18px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.9;
+  margin: 15px 0;
+}
+
+.small {
+  font-size: 13px;
+  color: #a77a8b;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cat {
+  font-size: 75px;
+  display: block;
+  margin: 15px 0;
+  animation: catBounce 2s infinite ease-in-out;
+}
+
+@keyframes catBounce {
+  50% {transform:translateY(-9px) rotate(-4deg);}
+}
+
+.cat-small {
+  font-size: 42px;
+  margin: 12px;
+}
+
+button {
+  border: none;
+  padding: 15px 29px;
+  border-radius: 30px;
+  background: #d96d91;
+  color: white;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 25px;
+  box-shadow: 0 7px 18px rgba(217,109,145,.25);
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: #c9517b;
+}
+
+.back {
+  background: #ead6df;
+  color: #875467;
+  margin-right: 8px;
+  box-shadow: none;
+}
+
+.counter {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #bb8297;
+  letter-spacing: 2px;
+}
+
+.divider {
+  width: 65px;
+  height: 2px;
+  background: #e9a8bd;
+  margin: 22px auto;
+}
+
+.promise {
+  background: #fff1f5;
+  padding: 20px;
+  border-radius: 18px;
+  margin: 18px 0;
+  border: 1px solid #f5d3df;
+}
+
+.final-heart {
+  font-size: 85px;
+  animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+  50% {transform:scale(1.2);}
+}
+
+.signature {
+  font-style: italic;
+  color: #c15c7d;
+  font-size: 20px;
+  margin-top: 28px;
+}
+
+button:focus-visible {
+  outline: 3px solid #9e4165;
+  outline-offset: 4px;
+}
+
+@media(max-width:480px) {
+  .page {padding: 30px 19px;}
+  p {font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<section class="page active">
+  <div class="small">A little something from my heart</div>
+  <span class="cat">🐱💗</span>
+  <h1>Hey, my favourite person...</h1>
+  <p>
+    I know you're hurt. I know you might not even feel like
+    reading anything from me right now.
+  </p>
+  <p>
+    But if you can give me a few minutes, I want you to
+    read something I've been wanting to tell you.
+  </p>
+  <div class="divider"></div>
+  <p><i>This isn't to force you. It's just my heart speaking.</i></p>
+  <button onclick="nextPage()">Read my heart ❤️</button>
+  <div class="counter">01 / 07</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <span class="cat">🥺🐈</span>
+  <h1>I'm truly sorry...</h1>
+  <p>
+    I'm sorry for making you feel uncomfortable.
+    I'm sorry for repeating something you had already
+    spoken to me about.
+  </p>
+  <p>
+    You told me before to maintain boundaries, and I should
+    have been more mindful of that.
+  </p>
+  <p>
+    Today, when I sat beside my classmate in the auto,
+    I didn't think enough about how it could make you feel.
+    But I understand that my actions hurt you.
+  </p>
+  <div class="divider"></div>
+  <h2>I am not ignoring your pain anymore.</h2>
+  <button class="back" onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next ❤️</button>
+  <div class="counter">02 / 07</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <span class="cat">🐱💔</span>
+  <h1>I understand a little more now...</h1>
+  <p>
+    I know your past wasn't easy.
+    I know someone you trusted made you feel this way before.
+  </p>
+  <p>
+    I cannot compare myself with your past or tell you
+    to simply forget what happened.
+  </p>
+  <p>
+    I understand why today's situation brought those
+    feelings back. You shouldn't have to keep explaining
+    why something hurts you.
+  </p>
+  <p>
+    I wish I had thought about your feelings before
+    putting you in this situation.
+  </p>
+  <div class="divider"></div>
+  <h2>Your feelings matter to me. ❤️</h2>
+  <button class="back" onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next 🥺</button>
+  <div class="counter">03 / 07</div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <span class="cat">🐈‍⬛🤍</span>
+  <h1>I want to change through my actions.</h1>
+  <p>
+    I don't want to give you another hundred words
+    and then repeat the same mistake.
+  </p>
+  <div class="promise">
+    <h2>My commitments</h2>
+    <p>♡ I will maintain respectful and clear boundaries.</p>
+    <p>♡ I will be mindful of situations that can hurt you.</p>
+    <p>♡ I will be honest instead of hiding things.</p>
+    <p>♡ I will listen when something makes you uncomfortable.</p>
+    <p>♡ I will show consistency instead of making empty promises.</p>
+  </div>
+  <p>
+    I will still treat everyone respectfully, but I will
+    maintain the boundaries expected in our relationship.
+  </p>
+  <button class="back" onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Read my promise ❤️</button>
+  <div class="counter">04 / 07</div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+  <span class="cat">🐱🤲🏻</span>
+  <h1>A promise from my heart...</h1>
+  <p>
+    Wallahi, I am serious about correcting my behaviour.
+    I don't want to take your trust lightly.
+  </p>
+  <p>
+    I want my future actions to prove that I have understood
+    what went wrong.
+  </p>
+  <div class="promise">
+    <h2>My sincere promise</h2>
+    <p>
+      I will not knowingly repeat this behaviour.
+      I will respect our relationship and the boundaries
+      we agree on.
+    </p>
+    <p>
+      I don't want to use religion or an oath to pressure you.
+      I want to be accountable before Allah and prove my
+      sincerity through what I do.
+    </p>
+  </div>
+  <p>
+    Trust cannot be demanded. I know I have to earn it again.
+  </p>
+  <button class="back" onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">One last thing... 💗</button>
+  <div class="counter">05 / 07</div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page">
+  <span class="cat">😿❤️🐱</span>
+  <h1>One thing I want you to know...</h1>
+  <p>
+    I love you. I love your smile, your caring nature,
+    your little habits, and all the small things that
+    make you special to me.
+  </p>
+  <p>
+    I don't want to lose what we have because I failed
+    to be careful with your feelings.
+  </p>
+  <p>
+    I know saying "I don't want to lose you" isn't enough.
+    I need to become someone whose actions make you feel
+    respected, secure and valued.
+  </p>
+  <p>
+    I am asking for an opportunity to rebuild your trust,
+    but I will not force you to make a decision today.
+  </p>
+  <div class="divider"></div>
+  <h2>You mean so much to me. 🥺</h2>
+  <button class="back" onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Open my final letter 💌</button>
+  <div class="counter">06 / 07</div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page">
+  <span class="cat">🐱💞🐈</span>
+  <div class="small">A letter from Mohamed Imran</div>
+  <h1>To my Hathija Banu...</h1>
+  <p>
+    I'm sorry, my love.
+  </p>
+  <p>
+    I cannot change what happened today, but I can take
+    responsibility for it and make better choices tomorrow.
+  </p>
+  <p>
+    I don't expect one website or one apology to erase
+    your hurt. Take your time. You deserve to be heard.
+  </p>
+  <p>
+    If you ever feel ready, I would love to talk calmly,
+    listen to you, and understand what you need from me.
+  </p>
+  <div class="divider"></div>
+  <div class="final-heart">❤️</div>
+  <h2>I'm truly sorry, Hathija.</h2>
+  <p><i>With love, honesty and a heart that wants to do better.</i></p>
+  <div class="signature">Forever grateful for you,<br>Mohamed Imran ❤️</div>
+  <p class="cat-small">🐱💗🐱</p>
+  <button class="back" onclick="prevPage()">Read again</button>
+  <div class="counter">07 / 07</div>
+</section>
+
+</div>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll(".page");
+
+function showPage(index) {
+  pages.forEach((page, i) => {
+    page.classList.toggle("active", i === index);
+  });
+  currentPage = index;
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function nextPage() {
+  if (currentPage < pages.length - 1) {
+    showPage(currentPage + 1);
+  }
+}
+
+function prevPage() {
+  if (currentPage > 0) {
+    showPage(currentPage - 1);
+  }
+}
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💕","💗","♡","🌸"][
+    Math.floor(Math.random() * 5)
+  ];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 17) + "px";
+  heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+  document.getElementById("hearts").appendChild(heart);
+
+  setTimeout(() => heart.remove(), 12000);
+}
+
+setInterval(createHeart, 700);
+</script>
+
+</body>
+</html>
